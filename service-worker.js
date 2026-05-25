@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'carpim-kocu-v7';
+﻿const CACHE_NAME = 'carpim-kocu-v8';
 const FILES_TO_CACHE = [
   './',
   './index.html',
@@ -33,6 +33,7 @@ self.addEventListener('fetch', event => {
     })
   );
 });
+
 
 
 

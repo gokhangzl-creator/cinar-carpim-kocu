@@ -195,7 +195,7 @@ function renderGrid(lit) {
   els.arrayGrid.innerHTML = '';
   els.arrayGrid.style.gridTemplateColumns = `repeat(${b}, var(--cell-size))`;
   els.arrayGrid.style.gridTemplateRows = `repeat(${a}, var(--cell-size))`;
-  els.arrayLabel.textContent = `${a * b} kutuluk harita`;
+  els.arrayLabel.textContent = `${a} sıra · ${b} sütun`;
   fitArrayGrid(a, b);
 
   for (let i = 0; i < a * b; i++) {
@@ -406,3 +406,4 @@ window.addEventListener('resize', () => {
 });
 
 renderGameHud();
+
