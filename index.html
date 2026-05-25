@@ -1,0 +1,174 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#5b4dff" />
+  <title>Çınar'ın Çarpım Koçu</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="space-bg" aria-hidden="true">
+    <span class="star s1"></span>
+    <span class="star s2"></span>
+    <span class="star s3"></span>
+    <span class="star s4"></span>
+    <span class="star s5"></span>
+    <span class="cloud c1"></span>
+    <span class="cloud c2"></span>
+    <span class="comet"></span>
+  </div>
+
+  <main class="app-shell">
+    <section id="homeScreen" class="screen active home-screen" aria-label="Ana ekran">
+      <div class="hero-panel panel-pop">
+        <div class="hero-topline">
+          <span class="game-chip">Matematik Galaksisi</span>
+          <span class="game-chip alt">Offline PWA</span>
+        </div>
+
+        <div class="hero-stage">
+          <div class="planet-ring" aria-hidden="true"></div>
+          <div class="robot-mascot robot-xl" aria-hidden="true">
+            <span class="robot-antenna"></span>
+            <span class="robot-eye left"></span>
+            <span class="robot-eye right"></span>
+            <span class="robot-mouth"></span>
+            <span class="robot-bolt">★</span>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow">Mini görev hazır</p>
+          <h1>Çınar'ın Çarpım Koçu</h1>
+          <p class="warm-copy">Kutuları yak, grupları keşfet, galakside seviye atla.</p>
+        </div>
+
+        <div class="hero-stats" aria-label="Oyun durumu">
+          <div class="mini-stat"><strong id="homeLevel">1</strong><span>Seviye</span></div>
+          <div class="mini-stat"><strong id="homeStars">0</strong><span>Yıldız</span></div>
+          <div class="mini-stat"><strong id="homeXp">0</strong><span>XP</span></div>
+        </div>
+
+        <button class="primary-btn start-btn" id="startBtn">Macera Başlat</button>
+      </div>
+    </section>
+
+    <section id="quizScreen" class="screen quiz-screen" aria-label="Soru ekranı">
+      <header class="game-hud panel-pop">
+        <button class="icon-btn" id="homeBtn" aria-label="Ana ekrana dön">⌂</button>
+        <div class="hud-center">
+          <div class="hud-row">
+            <span id="levelPill" class="hud-pill">Seviye 1</span>
+            <span id="streakPill" class="hud-pill warm">Seri 0</span>
+          </div>
+          <div class="xp-track" aria-label="XP ilerlemesi"><span id="xpFill"></span></div>
+        </div>
+        <button class="icon-btn star-btn" id="statsBtn" aria-label="Takip ekranı">★</button>
+      </header>
+
+      <section class="mission-card panel-pop">
+        <div>
+          <p class="eyebrow">Bugünkü keşif</p>
+          <h2 id="questionTitle">3 x 4</h2>
+        </div>
+        <div class="mission-badge" aria-hidden="true">🚀</div>
+      </section>
+
+      <section class="coach-card panel-pop" aria-live="polite">
+        <div class="coach-avatar robot-mascot robot-sm" aria-hidden="true">
+          <span class="robot-antenna"></span>
+          <span class="robot-eye left"></span>
+          <span class="robot-eye right"></span>
+          <span class="robot-mouth"></span>
+        </div>
+        <p id="coachMessage">Hazırsan başlayalım Çınar. Bu soru seninle çözülecek.</p>
+      </section>
+
+      <section class="array-zone panel-pop" aria-label="Çarpım alanı">
+        <div class="stage-label"><span>Alan Haritası</span><strong id="arrayLabel">0 kutu</strong></div>
+        <div id="arrayGrid" class="array-grid" aria-label="Çarpım ızgarası"></div>
+      </section>
+
+      <section class="answer-panel panel-pop">
+        <label for="answerInput">Cevabın</label>
+        <input id="answerInput" type="number" inputmode="numeric" min="0" placeholder="?" autocomplete="off" />
+        <div class="button-row">
+          <button class="primary-btn" id="checkBtn">Kontrol Et</button>
+          <button class="secondary-btn" id="learnBtn">Öğrenmek İstiyorum</button>
+        </div>
+      </section>
+
+      <section id="learnPanel" class="learn-panel panel-pop hidden" aria-live="polite">
+        <div class="learn-title"><span>✨</span><h3>Keşif İpucu</h3></div>
+        <p id="specificHint"></p>
+        <p id="generalRule" class="rule-line"></p>
+      </section>
+    </section>
+
+    <section id="statsScreen" class="screen stats-screen" aria-label="Takip ekranı">
+      <header class="game-hud panel-pop">
+        <button class="icon-btn" id="backToQuizBtn" aria-label="Soruya dön">‹</button>
+        <div class="hud-center">
+          <p class="eyebrow">Görev kontrol</p>
+          <h2>Galaksi Haritası</h2>
+        </div>
+        <button class="icon-btn" id="badgesBtn" aria-label="Rozetler">◆</button>
+      </header>
+
+      <section class="daily-card panel-pop">
+        <div>
+          <p class="eyebrow">Günlük görev</p>
+          <h3 id="dailyText">5 keşif yap</h3>
+        </div>
+        <div class="daily-track"><span id="dailyFill"></span></div>
+      </section>
+
+      <div class="stats-grid">
+        <article class="stat-card panel-pop"><span id="totalStat">0</span><p>Görev</p></article>
+        <article class="stat-card panel-pop"><span id="correctStat">0</span><p>Keşif</p></article>
+        <article class="stat-card panel-pop"><span id="tryStat">0</span><p>Tekrar</p></article>
+        <article class="stat-card panel-pop"><span id="rateStat">0%</span><p>Başarı</p></article>
+      </div>
+
+      <section class="coach-card panel-pop">
+        <div class="coach-avatar robot-mascot robot-sm" aria-hidden="true">
+          <span class="robot-antenna"></span>
+          <span class="robot-eye left"></span>
+          <span class="robot-eye right"></span>
+          <span class="robot-mouth"></span>
+        </div>
+        <p id="progressMessage">İlk sorunu bekliyorum. Başlayınca burada güzel ipuçları göreceksin.</p>
+      </section>
+
+      <section class="focus-list panel-pop">
+        <h3>Sayı Takımyıldızları</h3>
+        <div id="tableInsights"></div>
+      </section>
+    </section>
+
+    <section id="badgesScreen" class="screen badges-screen" aria-label="Rozet ekranı">
+      <header class="game-hud panel-pop">
+        <button class="icon-btn" id="backToStatsBtn" aria-label="Takibe dön">‹</button>
+        <div class="hud-center">
+          <p class="eyebrow">Başarı kutusu</p>
+          <h2>Rozet Galerisi</h2>
+        </div>
+        <span class="icon-spacer"></span>
+      </header>
+      <div id="badgesList" class="badges-list"></div>
+    </section>
+  </main>
+
+  <div id="starBurst" class="star-burst hidden" aria-hidden="true">★</div>
+  <div id="confetti" class="confetti hidden" aria-hidden="true"></div>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./service-worker.js');
+    }
+  </script>
+</body>
+</html>
+
